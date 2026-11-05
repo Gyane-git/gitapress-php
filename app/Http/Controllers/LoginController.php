@@ -34,4 +34,19 @@ class LoginController extends Controller
         return back()->with('error', 'Invalid credentials');
     }
 
+    public function signin()
+    {
+        return redirect()->route('login');
+    }
+
+    public function reset_password(Request $request)
+    {
+        return redirect()->route('login');
+    }
+
+    public function showVerificationPage(Request $request)
+    {
+        return redirect()->route('frontend.index');
+    }
+
 }

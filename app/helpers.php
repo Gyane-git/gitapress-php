@@ -57,6 +57,10 @@ if (!function_exists('addon_published_status')) {
     }
 }
 
+if (!defined('DOMAIN_POINTED_DIRECTORY')) {
+    define('DOMAIN_POINTED_DIRECTORY', 'public');
+}
+
 if (!function_exists('dynamicAsset')) {
     function dynamicAsset(string $directory): string
     {
