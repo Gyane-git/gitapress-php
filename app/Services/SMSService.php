@@ -26,10 +26,21 @@ class SMSService
                 return ['success' => true, 'data' => $data];
             } else {
                 Log::error('Sparrow SMS API failed', ['response' => $data]);
-                return ['success' => false, 'message' => $data['message'] ?? 'Unknown error'];
+
+                // In local environment, allow proceeding for testing even if SMS token is invalid
+                if (config('app.env') === 'local') {
+                    return ['success' => true, 'data' => $data, 'local_notice' => 'Local mode: SMS mock passed'];
+                }
+
+                return ['success' => false, 'message' => $data['response'] ?? $data['message'] ?? 'Unknown error'];
             }
         } catch (\Exception $e) {
             Log::error('SMSService exception', ['error' => $e->getMessage()]);
+
+            if (config('app.env') === 'local') {
+                return ['success' => true, 'local_notice' => 'Local mode: SMS exception bypassed'];
+            }
+
             return ['success' => false, 'message' => $e->getMessage()];
         }
     }

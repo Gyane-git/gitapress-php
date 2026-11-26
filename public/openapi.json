@@ -1,0 +1,104 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "GitaPress API",
+    "version": "1.0.0",
+    "description": "Interactive documentation for the GitaPress Laravel API. Endpoints are documented under /api/v1. Use Try it out to issue requests to the current host."
+  },
+  "servers": [{ "url": "/api/v1", "description": "This GitaPress server" }],
+  "tags": [
+    { "name": "Registration", "description": "Phone registration and verification" },
+    { "name": "Authentication", "description": "Login and password recovery" },
+    { "name": "Content", "description": "Public content endpoints" },
+    { "name": "Customer", "description": "Authenticated customer account operations" }
+  ],
+  "paths": {
+    "/register": {
+      "post": {
+        "tags": ["Registration"], "summary": "Register a customer and send verification code", "operationId": "registerCustomer",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["first_name", "last_name", "password", "phone"], "properties": { "first_name": { "type": "string", "example": "Gita" }, "last_name": { "type": "string", "example": "Reader" }, "password": { "type": "string", "format": "password", "example": "secret123" }, "phone": { "type": "string", "example": "+9779800000000" }, "email": { "type": "string", "format": "email", "example": "reader@example.com" } } } } } },
+        "responses": { "200": { "description": "Registration result; successful SMS response includes a verification code in this app's current implementation", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MessageResponse" } } } }, "403": { "$ref": "#/components/responses/ValidationError" }, "500": { "$ref": "#/components/responses/ServerError" } }
+      }
+    },
+    "/verify-account": {
+      "post": {
+        "tags": ["Registration"], "summary": "Verify a customer's phone number", "operationId": "verifyAccount",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["number", "user_verification_code"], "properties": { "number": { "type": "string", "example": "+9779800000000" }, "user_verification_code": { "type": "string", "example": "123456" } } } } } },
+        "responses": { "200": { "$ref": "#/components/responses/Message" }, "400": { "$ref": "#/components/responses/Message" }, "403": { "$ref": "#/components/responses/ValidationError" }, "404": { "$ref": "#/components/responses/Message" } }
+      }
+    },
+    "/resend-code": {
+      "post": {
+        "tags": ["Registration"], "summary": "Resend phone verification code", "operationId": "resendVerificationCode",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["phone"], "properties": { "phone": { "type": "string", "example": "+9779800000000" } } } } } },
+        "responses": { "200": { "description": "Code sent or phone already verified", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MessageResponse" } } } }, "403": { "$ref": "#/components/responses/ValidationError" }, "500": { "$ref": "#/components/responses/ServerError" } }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": ["Authentication"], "summary": "Log in with phone and password", "operationId": "login",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["phone", "password"], "properties": { "phone": { "type": "string", "example": "+9779800000000" }, "password": { "type": "string", "format": "password", "example": "secret123" } } } } } },
+        "responses": { "200": { "description": "Login result, including bearer token on success", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "message": { "type": "string" }, "token": { "type": "string" }, "user": { "type": "object", "properties": { "id": { "type": "integer" }, "name": { "type": "string" }, "phone": { "type": "string" } } } } } } } }, "401": { "$ref": "#/components/responses/Message" }, "403": { "$ref": "#/components/responses/ValidationError" } }
+      }
+    },
+    "/auth/forgot-password-code": {
+      "post": {
+        "tags": ["Authentication"], "summary": "Send password reset code by SMS", "operationId": "sendPasswordResetCode",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["phone"], "properties": { "phone": { "type": "string", "example": "+9779800000000" } } } } } },
+        "responses": { "200": { "description": "Code sent", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MessageResponse" } } } }, "403": { "$ref": "#/components/responses/ValidationError" }, "404": { "$ref": "#/components/responses/Message" }, "500": { "$ref": "#/components/responses/ServerError" } }
+      }
+    },
+    "/auth/reset-password-verify": {
+      "post": {
+        "tags": ["Authentication"], "summary": "Set a new password using reset code", "operationId": "resetPassword",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["phone", "reset_code", "new_password", "confirm_new_password"], "properties": { "phone": { "type": "string", "example": "+9779800000000" }, "reset_code": { "type": "string", "example": "123456" }, "new_password": { "type": "string", "minLength": 6, "format": "password", "example": "newsecret123" }, "confirm_new_password": { "type": "string", "format": "password", "example": "newsecret123" } } } } } },
+        "responses": { "200": { "$ref": "#/components/responses/Message" }, "400": { "$ref": "#/components/responses/Message" }, "403": { "$ref": "#/components/responses/ValidationError" } }
+      }
+    },
+    "/banners": { "get": { "tags": ["Content"], "summary": "List app banners", "operationId": "getBanners", "responses": { "200": { "$ref": "#/components/responses/JsonResponse" } } } },
+    "/categories": { "get": { "tags": ["Content"], "summary": "List book categories", "operationId": "getCategories", "responses": { "200": { "$ref": "#/components/responses/JsonResponse" } } } },
+    "/gurus": { "get": { "tags": ["Content"], "summary": "List gurus", "operationId": "getGurus", "responses": { "200": { "$ref": "#/components/responses/JsonResponse" } } } },
+    "/audios": { "get": { "tags": ["Content"], "summary": "List active audio content", "operationId": "getAudios", "responses": { "200": { "$ref": "#/components/responses/JsonResponse" } } } },
+    "/videos": { "get": { "tags": ["Content"], "summary": "List active videos", "operationId": "getVideos", "responses": { "200": { "$ref": "#/components/responses/JsonResponse" } } } },
+    "/books": { "get": { "tags": ["Content"], "summary": "List active books", "operationId": "getBooks", "responses": { "200": { "$ref": "#/components/responses/JsonResponse" } } } },
+    "/books-by-categories": { "get": { "tags": ["Content"], "summary": "List books grouped by category", "operationId": "getBooksByCategories", "responses": { "200": { "$ref": "#/components/responses/JsonResponse" } } } },
+    "/audios-by-categories": { "get": { "tags": ["Content"], "summary": "List audio grouped by category", "operationId": "getAudiosByCategories", "responses": { "200": { "$ref": "#/components/responses/JsonResponse" } } } },
+    "/prabachans-by-categories": { "get": { "tags": ["Content"], "summary": "List prabachan audio grouped by category", "operationId": "getPrabachansByCategories", "responses": { "200": { "$ref": "#/components/responses/JsonResponse" } } } },
+    "/magazines": { "get": { "tags": ["Content"], "summary": "List magazines grouped by year and month", "operationId": "getMagazines", "responses": { "200": { "$ref": "#/components/responses/JsonResponse" } } } },
+    "/customer/info": { "get": { "tags": ["Customer"], "summary": "Get the authenticated customer profile", "operationId": "getCustomerInfo", "security": [{ "BearerAuth": [] }], "responses": { "200": { "$ref": "#/components/responses/JsonResponse" }, "401": { "$ref": "#/components/responses/Unauthenticated" } } } },
+    "/customer/update-profile": {
+      "post": {
+        "tags": ["Customer"], "summary": "Update customer name and email", "operationId": "updateCustomerProfile", "security": [{ "BearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["full_name"], "properties": { "full_name": { "type": "string", "example": "Gita Reader" }, "email": { "type": "string", "format": "email", "example": "reader@example.com" } } } } } },
+        "responses": { "200": { "$ref": "#/components/responses/JsonResponse" }, "401": { "$ref": "#/components/responses/Unauthenticated" }, "403": { "$ref": "#/components/responses/ValidationError" } }
+      }
+    },
+    "/customer/change-password": {
+      "post": {
+        "tags": ["Customer"], "summary": "Change the authenticated customer's password", "operationId": "changeCustomerPassword", "security": [{ "BearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["new_password", "new_password_confirmation"], "properties": { "new_password": { "type": "string", "minLength": 8, "format": "password", "example": "newsecret123" }, "new_password_confirmation": { "type": "string", "format": "password", "example": "newsecret123" } } } } } },
+        "responses": { "200": { "$ref": "#/components/responses/Message" }, "401": { "$ref": "#/components/responses/Unauthenticated" }, "403": { "$ref": "#/components/responses/ValidationError" } }
+      }
+    },
+    "/customer/remove-account": {
+      "delete": {
+        "tags": ["Customer"], "summary": "Delete the authenticated customer account", "operationId": "removeCustomerAccount", "security": [{ "BearerAuth": [] }],
+        "responses": { "200": { "$ref": "#/components/responses/Message" }, "401": { "$ref": "#/components/responses/Unauthenticated" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "Bearer", "description": "Paste the access token returned by POST /auth/login. Swagger adds the Bearer prefix." } },
+    "schemas": {
+      "MessageResponse": { "type": "object", "properties": { "success": { "type": "boolean" }, "message": { "type": "string" }, "code": { "type": "string", "description": "Verification code currently included by this app after successful SMS submission" }, "phone": { "type": "string" }, "error": { "type": "string" } } },
+      "ErrorResponse": { "type": "object", "properties": { "success": { "type": "boolean" }, "message": { "type": "string" }, "error": { "type": "string" }, "errors": { "type": "array", "items": { "type": "object" } } } }
+    },
+    "responses": {
+      "Message": { "description": "Operation result", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MessageResponse" } } } },
+      "JsonResponse": { "description": "JSON result", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } },
+      "ValidationError": { "description": "Validation failed", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+      "Unauthenticated": { "description": "Missing or invalid bearer token", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+      "ServerError": { "description": "Server or SMS provider error", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+    }
+  }
+}

@@ -134,3 +134,5 @@ Route::get('/kalyan', [KalyanController::class, 'kalyan'])->name('frontend.kalya
 Route::get('/search-all', [SearchController::class, 'search'])->name('search.all');
 
 Route::get('lang/{locale}', [DashboardController::class, 'lang'])->name('lang');
+
+Route::view('/docs/api', 'api-docs')->name('api.docs');
