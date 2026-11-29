@@ -32,7 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
 			    return response()->json([
 				    'error' => 'Unauthenticated',
 				    'message' => 'Token is invalid or missing.',
-			    ]);
+			    ], 401);
 			
 			return null;
 	    });

@@ -13,7 +13,7 @@
     </style>
 </head>
 <body>
-    <p class="local-note">Use “Try it out” to send requests to this app. Login returns a bearer token for the protected customer endpoints. Registration, OTP, password reset, and account removal can change data or send SMS messages.</p>
+    <p class="local-note">All registered API routes are listed below, including both /api and /api/v1 prefixes. Use “Try it out” to send requests to this app. Login returns a bearer token for the protected customer endpoints. Registration, OTP, password reset, and account removal can change data or send SMS messages.</p>
     <div id="swagger-ui"></div>
     <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
     <script>
