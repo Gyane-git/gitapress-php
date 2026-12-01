@@ -15,32 +15,32 @@ class Magazine extends Model
     
     public function getImageFullUrlAttribute(){
         $value = $this->cover_page;
-        $year = Year::find($this->year_id);
-        $month = Month::find($this->month_id);  
+        $year = $this->year?->year ?? 'unknown';
+        $month = $this->month?->month_name ?? 'unknown';
         if (count($this->storage) > 0) {
             foreach ($this->storage as $storage) {
                 if ($storage['key'] == 'image') {
-                    return Helpers::get_full_url('backend/magazine_covers/' . $year->year . '/' . $month->month_name,$value,$storage['value']);
+                    return Helpers::get_full_url('backend/magazine_covers/' . $year . '/' . $month,$value,$storage['value']);
                 }
             }
         }
 
-        return Helpers::get_full_url('backend/magazine_covers/' . $year->year . '/' . $month->month_name,$value,'public');
+        return Helpers::get_full_url('backend/magazine_covers/' . $year . '/' . $month,$value,'public');
     }
 
     public function getFileFullUrlAttribute(){
         $value = $this->file;
-        $year = Year::find($this->year_id);
-        $month = Month::find($this->month_id);  
+        $year = $this->year?->year ?? 'unknown';
+        $month = $this->month?->month_name ?? 'unknown';
         if (count($this->storage) > 0) {
             foreach ($this->storage as $storage) {
                 if ($storage['key'] == 'file') {
-                    return Helpers::get_full_url('backend/magazines/' . $year->year . '/' . $month->month_name,$value,$storage['value']);
+                    return Helpers::get_full_url('backend/magazines/' . $year . '/' . $month,$value,$storage['value']);
                 }
             }
         }
 
-        return Helpers::get_full_url('backend/magazines/' . $year->year . '/' . $month->month_name,$value,'public');
+        return Helpers::get_full_url('backend/magazines/' . $year . '/' . $month,$value,'public');
     }
 
     public function year()

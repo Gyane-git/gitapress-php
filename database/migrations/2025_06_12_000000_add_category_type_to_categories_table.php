@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (!Schema::hasTable('categories')) {
+            return;
+        }
+
         Schema::table('categories', function (Blueprint $table) {
             if (!Schema::hasColumn('categories', 'category_type')) {
                 $table->string('category_type', 50)->default('book')->after('category_name');
@@ -23,6 +27,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (!Schema::hasTable('categories')) {
+            return;
+        }
+
         Schema::table('categories', function (Blueprint $table) {
             if (Schema::hasColumn('categories', 'category_type')) {
                 $table->dropColumn('category_type');

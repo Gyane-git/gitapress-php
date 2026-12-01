@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -12,15 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (!Schema::hasTable('password_reset_tokens')) {
+            return;
+        }
+
         Schema::table('password_reset_tokens', function (Blueprint $table) {
             if (!Schema::hasColumn('password_reset_tokens', 'id')) {
-                // Drop primary key on email if it exists
-                try {
-                    DB::statement('ALTER TABLE password_reset_tokens DROP PRIMARY KEY');
-                } catch (\Throwable $e) {}
-
-                DB::statement('ALTER TABLE password_reset_tokens MODIFY email VARCHAR(255) NULL');
+                $table->dropPrimary();
                 $table->id()->first();
+                $table->string('email')->nullable()->change();
             }
             if (!Schema::hasColumn('password_reset_tokens', 'phone')) {
                 $table->string('phone', 50)->nullable()->index()->after('email');

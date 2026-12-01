@@ -27,11 +27,11 @@
                     <div class="col-lg-6 col-md-6">
                         @if(in_array(pathinfo($carousel->file_path, PATHINFO_EXTENSION), ['mp4', 'webm', 'ogg']))
                             <video autoplay controls loop width="100%" class="crousalUpper-slider_img">
-                            <source src="{{ asset('public/storage/backend/carousel_files/' . $carousel->file_path) }}" type="video/{{ pathinfo($carousel->file_path, PATHINFO_EXTENSION) }}">
+                            <source src="{{ dynamicAsset('public/storage/backend/carousel_files/' . $carousel->file_path) }}" type="video/{{ pathinfo($carousel->file_path, PATHINFO_EXTENSION) }}">
                             Your browser does not support the video tag.
                             </video>
                         @else
-                            <img class="crousalUpper-slider_img" src="{{ asset('public/storage/backend/carousel_files/' . $carousel->file_path) }}" alt="Carousel Image" style="max-width: 100%;">
+                            <img class="crousalUpper-slider_img" src="{{ dynamicAsset('public/storage/backend/carousel_files/' . $carousel->file_path) }}" alt="Carousel Image" style="max-width: 100%;">
                         @endif
                     </div>
                   </div>

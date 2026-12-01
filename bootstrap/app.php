@@ -27,6 +27,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(Localization::class);  // needs session
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        $exceptions->shouldRenderJsonWhen(function (Request $request, \Throwable $exception): bool {
+            return $request->is('api/*') || $request->expectsJson();
+        });
+
         $exceptions->render(function (AuthenticationException $e, Request $request): ?JsonResponse {
 		    if(in_array('api', $e->guards()))
 			    return response()->json([

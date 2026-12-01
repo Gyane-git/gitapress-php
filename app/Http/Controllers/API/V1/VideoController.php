@@ -10,9 +10,8 @@ class VideoController extends Controller
 {
     public function get_videos()
     {
-        $videos = Video::active()->get();
-        
         try {
+            $videos = Video::active()->get();
             return response()->json(['videos' => $videos], 200);
         } catch (\Exception $e) {
             Log::error('Exception occurred while fetching videos', ['error' => $e->getMessage()]);

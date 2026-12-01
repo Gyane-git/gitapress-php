@@ -10,9 +10,8 @@ class GuruController extends Controller
 {
     public function get_gurus()
     {
-        $gurus = Guru::active()->get();
-        
         try {
+            $gurus = Guru::active()->get();
             return response()->json(['gurus' => $gurus], 200);
         } catch (\Exception $e) {
             Log::error('Exception occurred while fetching gurus', ['error' => $e->getMessage()]);

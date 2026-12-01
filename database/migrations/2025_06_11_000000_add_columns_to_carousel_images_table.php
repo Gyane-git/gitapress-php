@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (!Schema::hasTable('carousel_images')) {
+            return;
+        }
+
         Schema::table('carousel_images', function (Blueprint $table) {
             if (!Schema::hasColumn('carousel_images', 'caption')) {
                 $table->string('caption')->nullable()->after('product_code');
@@ -29,6 +33,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (!Schema::hasTable('carousel_images')) {
+            return;
+        }
+
         Schema::table('carousel_images', function (Blueprint $table) {
             if (Schema::hasColumn('carousel_images', 'caption')) {
                 $table->dropColumn('caption');

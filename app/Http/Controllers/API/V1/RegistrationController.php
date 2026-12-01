@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use App\Services\SMSService;
 
 class RegistrationController extends Controller
@@ -20,16 +21,27 @@ class RegistrationController extends Controller
             'first_name' => 'required|string',
             'last_name' => 'required|string',
             'password' => 'required|string',
-            'phone' => 'required',
-            'email' => 'email'
+            'phone' => 'required|string|max:50',
+            'email' => 'nullable|email|max:255'
         ]);
 
         if ($validator->fails()) {
             return response()->json(['errors' => Helpers::error_processor($validator)], 403);
         }
 
-        $landing_data = Helpers::get_landing_data();
         $user = User::where('phone', $request->phone)->first();
+
+        $emailValidator = Validator::make($request->all(), [
+            'email' => [
+                'nullable',
+                'email',
+                Rule::unique('users', 'email')->ignore($user?->id ?? 0),
+            ],
+        ]);
+
+        if ($emailValidator->fails()) {
+            return response()->json(['errors' => Helpers::error_processor($emailValidator)], 403);
+        }
 
         if (isset($user)) {
             if ($user->is_phone_verified === 1) {

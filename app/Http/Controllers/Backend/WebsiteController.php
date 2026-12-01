@@ -59,6 +59,8 @@ class WebsiteController extends Controller
     public function carousel_add(Request $request)
     {
         $request->validate([
+            'caption' => 'nullable|string|max:255',
+            'carousel_for' => 'required|in:website,app',
             'file_path' => 'required|file|mimes:jpeg,png,gif,mp4,webm,ogg|max:5120', // Max 5MB
         ]);
         
@@ -97,6 +99,8 @@ class WebsiteController extends Controller
     public function carousel_update(Request $request, $id)
     {
         $validator = Validator::make($request->all(), [
+            'caption' => 'nullable|string|max:255',
+            'carousel_for' => 'required|in:website,app',
             'file_path' => 'nullable|file|mimes:png,jpg,gif,jpeg,mp4,webm,ogg|max:5120'
         ]);
         

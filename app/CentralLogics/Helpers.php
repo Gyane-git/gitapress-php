@@ -339,7 +339,11 @@ class Helpers
 
         $landing_data = [
             'company_name' =>  $system_settings['company_name'] ?? 'Garg Dental',
-            'company_logo_header'=>   Helpers::get_full_url('system',$system_settings['company_logo_header'] ??  null,$system_settings['company_logo_header']),
+            'company_logo_header' => Helpers::get_full_url(
+                'system',
+                $system_settings['company_logo_header'] ?? null,
+                'public'
+            ),
         ];
 
         return $landing_data;

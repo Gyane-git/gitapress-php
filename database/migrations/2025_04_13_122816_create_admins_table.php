@@ -11,18 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('admins', function (Blueprint $table) {
-            $table->id();
-            $table->string('name', 255);
-            $table->string('email', 255)->index();
-            $table->string('address', 255)->nullable();
-            $table->string('phone')->nullable();
-            $table->string('country', 255)->nullable();
-            $table->string('account_type', 255)->nullable();
-            $table->string('password', 255);
-            $table->string('profile_photo_path')->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('admins')) {
+            Schema::create('admins', function (Blueprint $table) {
+                $table->id();
+                $table->string('name', 255);
+                $table->string('email', 255)->index();
+                $table->string('address', 255)->nullable();
+                $table->string('phone')->nullable();
+                $table->string('country', 255)->nullable();
+                $table->string('account_type', 255)->nullable();
+                $table->string('password', 255);
+                $table->string('profile_photo_path')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     /**
@@ -30,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('admins');
+        // This migration may adopt a pre-existing admin table.
     }
 };

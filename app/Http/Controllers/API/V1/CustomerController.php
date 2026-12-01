@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\API\V1;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use App\CentralLogics\Helpers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use App\Http\Resources\CustomerResource;
 
 class CustomerController extends Controller
@@ -35,19 +35,21 @@ class CustomerController extends Controller
 
     public function update_profile(Request $request)
     {
+        $customer = Auth::user();
         $validator = Validator::make($request->all(), [
-            'full_name' => 'required'
+            'full_name' => 'required|string',
+            'email' => ['nullable', 'email', Rule::unique('users', 'email')->ignore($customer->id)]
         ]);
 
         if ($validator->fails()) {
             return response()->json(['errors' => Helpers::error_processor($validator)], 403);
         }
         
-        $customerId = Auth::user()->id;
         try {
-            $customer = User::where(['id' => $customerId])->first();
             $customer->full_name = $request->full_name;
-            $customer->email = $request->email;
+            if ($request->has('email')) {
+                $customer->email = $request->email;
+            }
             $customer->save();
 
             return response()->json(['success' => true,'message' => 'Profile successfully updated.', 'data' => new CustomerResource($customer)], 200);
@@ -71,9 +73,8 @@ class CustomerController extends Controller
             return response()->json(['errors' => Helpers::error_processor($validator)], 403);
         }
 
-        $customerId = Auth::user()->id;
+        $customer = Auth::user();
         try {
-            $customer = User::where(['id' => $customerId])->first();
             $customer->password = Hash::make($request->new_password_confirmation);
             $customer->save();
             

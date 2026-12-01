@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('link', 255)->nullable();
             $table->string('file', 255)->nullable();
             $table->integer('guru_id')->nullable();
-            $table->string('audio_type', 255)->nullable();
+            $table->string('audio_type', 255)->default('audio');
             $table->integer('category_id')->nullable();
             $table->integer('language_id')->nullable();
             $table->integer('status')->default(0);

@@ -37,16 +37,16 @@ class BooksController extends Controller
         $landing_data = Helpers::get_landing_data();
         $blogs = Blog::active()->latest()->paginate(8);
         $book = Book::with('category', 'guru', 'language')->where('id', $id)->first();
+        if (!$book) {
+            abort(404);
+        }
+
         $similarbooks = Book::active()
                         ->with('category', 'guru', 'language')
                         ->where('category_id', $book->category_id)
                         ->where('id', '!=', $book->id)
                         ->limit(6)
                         ->get();
-        if(!$book){
-            return back();
-        }
-
         return view('book-details', compact('landing_data', 'book', 'blogs', 'similarbooks'));
     }
 

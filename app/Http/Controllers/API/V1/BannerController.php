@@ -10,9 +10,21 @@ class BannerController extends Controller
 {
     public function get_banners()
     {
-        $banners = Carousel::active()->where('carousel_for', 'app')->orderBy('display_order')->get();
-        
         try {
+            $banners = Carousel::active()
+                ->where('carousel_for', 'app')
+                ->orderBy('display_order')
+                ->get();
+
+            // Older carousel records were commonly saved as website banners.
+            // Keep the mobile app populated until app-specific banners are added.
+            if ($banners->isEmpty()) {
+                $banners = Carousel::active()
+                    ->where('carousel_for', 'website')
+                    ->orderBy('display_order')
+                    ->get();
+            }
+
             return response()->json(['banners' => $banners], 200);
         } catch (\Exception $e) {
             Log::error('Exception occurred while fetching banners', ['error' => $e->getMessage()]);

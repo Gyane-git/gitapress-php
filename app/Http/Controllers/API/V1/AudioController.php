@@ -11,9 +11,8 @@ class AudioController extends Controller
 {
     public function get_audios()
     {
-        $audios = Audio::active()->with('category', 'guru', 'language')->get();
-        
         try {
+            $audios = Audio::active()->with('category', 'guru', 'language')->get();
             return response()->json(['audios' => $audios], 200);
         } catch (\Exception $e) {
             Log::error('Exception occurred while fetching audios', ['error' => $e->getMessage()]);

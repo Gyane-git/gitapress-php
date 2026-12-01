@@ -11,14 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('storages', function (Blueprint $table) {
-            $table->id();
-            $table->string('data_type', 255);
-            $table->string('data_id', 100)->index();
-            $table->string('key', 255)->nullable();
-            $table->string('value', 255)->index();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('storages')) {
+            Schema::create('storages', function (Blueprint $table) {
+                $table->id();
+                $table->string('data_type', 255);
+                $table->string('data_id', 100)->index();
+                $table->string('key', 255)->nullable();
+                $table->string('value', 255)->index();
+                $table->timestamps();
+            });
+        }
     }
 
     /**
@@ -26,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('storages');
+        // This migration may adopt a pre-existing storage table.
     }
 };

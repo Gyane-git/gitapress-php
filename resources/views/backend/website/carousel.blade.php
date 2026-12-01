@@ -156,9 +156,9 @@
           
           <div class="col-md-12">
             <label for="bannerfor" class="form-label"><b>For</b></label>
-            <select class="form-select" name="banner_for" aria-label="Banner For">
-              <option value="website">Website</option>
+            <select class="form-select" name="carousel_for" aria-label="Banner For">
               <option value="app">App</option>
+              <option value="website">Website</option>
             </select>
           </div>
         </div>

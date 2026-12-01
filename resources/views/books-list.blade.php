@@ -343,7 +343,7 @@ main.col-10 {
                 <!-- Books grid -->
                 <div class="books-grid px-4 py-3">
                     <div class="row g-4">
-                        @if(count($blogs) > 0)
+                        @if($books->isNotEmpty())
                             @foreach($books as $book)
                                 <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
                                     <a href="{{ route('frontend.book-details', ['id' => $book->id]) }}" style="text-decoration: none;">

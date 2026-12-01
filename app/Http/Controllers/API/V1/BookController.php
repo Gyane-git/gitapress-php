@@ -11,9 +11,8 @@ class BookController extends Controller
 {
     public function get_books()
     {
-        $books = Book::active()->with('category', 'guru', 'language')->get();
-        
         try {
+            $books = Book::active()->with('category', 'guru', 'language')->get();
             return response()->json(['books' => $books], 200);
         } catch (\Exception $e) {
             Log::error('Exception occurred while fetching books', ['error' => $e->getMessage()]);
@@ -28,7 +27,7 @@ class BookController extends Controller
     public function get_books_by_category()
     {
         try {
-            $categories = Category::with(['books' => function ($query) {
+            $categories = Category::where('category_type', 'book')->with(['books' => function ($query) {
                 $query->active()->with('guru', 'language');
             }])->get();
 

@@ -136,3 +136,6 @@ Route::get('/search-all', [SearchController::class, 'search'])->name('search.all
 Route::get('lang/{locale}', [DashboardController::class, 'lang'])->name('lang');
 
 Route::view('/docs/api', 'api-docs')->name('api.docs');
+Route::get('/openapi.json', function () {
+    return response()->json(json_decode(file_get_contents(public_path('openapi.json')), true));
+})->name('api.openapi');

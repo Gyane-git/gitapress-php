@@ -42,20 +42,6 @@ class Carousel extends Model
     {
         parent::boot();
         
-        static::retrieved(function ($model) {
-            $value = Helpers::getDisk();
-    
-            DB::table('storages')->updateOrInsert([
-                'data_type' => get_class($model),
-                'data_id' => $model->id,
-                'key' => 'file',
-            ], [
-                'value' => $value,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-        });
-
         static::saved(function ($model) {
             if($model->isDirty('file_path')){
                 $value = Helpers::getDisk();
